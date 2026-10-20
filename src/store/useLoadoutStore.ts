@@ -39,47 +39,70 @@ export function getValidClasses(excludedItemIds: string[]): PlayerClass[] {
 
 
 
-// 1. Get all item IDs currently in history
-function getHistoryItemIds(history: Loadout[]): Set<string> {
+// Cryptographically secure random number between [0, 1)
+function getCryptoRandom(): number {
+  if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+    const buffer = new Uint32Array(1);
+    window.crypto.getRandomValues(buffer);
+    return buffer[0] / (0xffffffff + 1);
+  }
+  return Math.random();
+}
+
+// Fisher-Yates shuffle with cryptographic entropy
+function cryptoShuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(getCryptoRandom() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// Get item IDs from the immediately preceding loadout only (to avoid repetitive consecutive rolls without starving the pool)
+function getLastLoadoutItemIds(history: Loadout[]): Set<string> {
   const ids = new Set<string>();
-  history.forEach(loadout => {
-    ids.add(loadout.weapon.id);
-    ids.add(loadout.specialization.id);
-    loadout.gadgets.forEach(g => ids.add(g.id));
-  });
+  if (history.length > 0) {
+    const last = history[0];
+    ids.add(last.weapon.id);
+    ids.add(last.specialization.id);
+    last.gadgets.forEach(g => ids.add(g.id));
+  }
   return ids;
 }
 
-// 2. Weighted random selection for a single item (Weapon / Spec)
-function getWeightedRandomItem(items: Item[], historyIds: Set<string>): Item {
+// True high-entropy random selection with gentle repetition dampening
+function getRandomItem(items: Item[], lastItemIds: Set<string>): Item {
+  if (items.length === 0) return items[0];
+  if (items.length === 1) return items[0];
+
+  const pool = cryptoShuffle(items);
   let totalWeight = 0;
-  const itemWeights = items.map(item => {
-    // 80% penalty if in history
-    const weight = historyIds.has(item.id) ? 0.2 : 1.0;
+  const weighted = pool.map(item => {
+    // Only 40% dampening on the immediate previous roll so items can genuinely re-appear naturally
+    const weight = lastItemIds.has(item.id) ? 0.6 : 1.0;
     totalWeight += weight;
     return { item, weight };
   });
 
-  let randomVal = Math.random() * totalWeight;
-  for (const { item, weight } of itemWeights) {
-    randomVal -= weight;
-    if (randomVal <= 0) {
+  let r = getCryptoRandom() * totalWeight;
+  for (const { item, weight } of weighted) {
+    r -= weight;
+    if (r <= 0) {
       return item;
     }
   }
-  // Fallback
-  return items[items.length - 1];
+  return pool[0];
 }
 
-// 3. Weighted random selection for 3 unique gadgets
-function getWeightedRandomGadgets(items: Item[], historyIds: Set<string>): [Item, Item, Item] {
+// Pick 3 completely unique, fairly distributed gadgets
+function getRandomGadgets(items: Item[], lastItemIds: Set<string>): [Item, Item, Item] {
   const selectedGadgets: Item[] = [];
-  let availableItems = [...items];
+  let availableItems = cryptoShuffle(items);
 
-  for (let i = 0; i < 3; i++) {
-    const selected = getWeightedRandomItem(availableItems, historyIds);
+  for (let i = 0; i < 3 && availableItems.length > 0; i++) {
+    const selected = getRandomItem(availableItems, lastItemIds);
     selectedGadgets.push(selected);
-    // Remove selected item from available pool so we don't pick it again
     availableItems = availableItems.filter(item => item.id !== selected.id);
   }
 
@@ -114,8 +137,9 @@ export const useLoadoutStore = create<LoadoutState>()(
       return; // Safe guard
     }
     
-    // Pick random class (unweighted for now, as requested only for items)
-    const randomClass = validClasses[Math.floor(Math.random() * validClasses.length)];
+    // Pick class with cryptographic randomness among valid classes
+    const shuffledClasses = cryptoShuffle(validClasses);
+    const randomClass = shuffledClasses[0];
     
     set({ selectedClass: randomClass });
     const classData = GAME_DATA[randomClass];
@@ -124,12 +148,12 @@ export const useLoadoutStore = create<LoadoutState>()(
     const validWeapons = classData.weapons.filter(w => !excludedItemIds.includes(w.id));
     const validGadgets = classData.gadgets.filter(g => !excludedItemIds.includes(g.id));
 
-    const historyIds = getHistoryItemIds(history);
+    const lastItemIds = getLastLoadoutItemIds(history);
 
-    // Get weighted items
-    const randomSpec = getWeightedRandomItem(validSpecs, historyIds);
-    const randomWeapon = getWeightedRandomItem(validWeapons, historyIds);
-    const randomGadgets = getWeightedRandomGadgets(validGadgets, historyIds);
+    // Pick truly random items with high-entropy cryptographic distribution
+    const randomSpec = getRandomItem(validSpecs, lastItemIds);
+    const randomWeapon = getRandomItem(validWeapons, lastItemIds);
+    const randomGadgets = getRandomGadgets(validGadgets, lastItemIds);
 
     const newLoadout: Loadout = {
       id: Math.random().toString(36).substring(2, 9),

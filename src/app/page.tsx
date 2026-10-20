@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { clsx } from "clsx";
 import { ClassSelector } from "@/components/ClassSelector";
 import { FilterModal } from "@/components/FilterModal";
 import { SlotCard } from "@/components/SlotCard";
@@ -94,15 +95,32 @@ Gadgets:
 
         {/* Cards Container with Header */}
         <div 
-          className="w-full max-w-5xl mt-4 relative bg-black rounded-2xl p-6 border border-cyan/20"
+          className="w-full max-w-5xl mt-4 relative bg-black/70 backdrop-blur-xl rounded-2xl p-5 md:p-8 border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.8)]"
           style={{ boxShadow: '0 0 120px 0px rgba(0, 229, 255, 0.08)' }}
         >
+          {/* Cyberpunk corner accents */}
+          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan/60 pointer-events-none -translate-x-[1px] -translate-y-[1px]" />
+          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-cyan/60 pointer-events-none translate-x-[1px] -translate-y-[1px]" />
+          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-pink/60 pointer-events-none -translate-x-[1px] translate-y-[1px]" />
+          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-pink/60 pointer-events-none translate-x-[1px] translate-y-[1px]" />
           
-          {/* Header Row: Title and Copy Button aligned properly */}
-          <div className="flex justify-between items-end w-full mb-4">
-            <h2 className="text-base md:text-lg font-bold uppercase tracking-widest text-white/50">
-              Current Loadout
-            </h2>
+          {/* Header Row: Title, Active Class Tag, and Copy Button */}
+          <div className="flex justify-between items-center w-full mb-6 pb-3 border-b border-white/5">
+            <div className="flex items-center gap-3">
+              <h2 className="text-sm md:text-base font-bold uppercase tracking-widest text-white/50">
+                Current Loadout
+              </h2>
+              {currentLoadout && !isRolling && (
+                <span className={clsx(
+                  "text-[10px] md:text-xs font-black uppercase px-2.5 py-0.5 rounded-full border tracking-wider",
+                  currentLoadout.playerClass === 'Light' && "text-cyan bg-cyan/10 border-cyan/40 shadow-[0_0_12px_rgba(0,255,255,0.2)]",
+                  currentLoadout.playerClass === 'Medium' && "text-pink bg-pink/10 border-pink/40 shadow-[0_0_12px_rgba(255,0,85,0.2)]",
+                  currentLoadout.playerClass === 'Heavy' && "text-amber-400 bg-amber-400/10 border-amber-400/40 shadow-[0_0_12px_rgba(251,191,36,0.2)]"
+                )}>
+                  {currentLoadout.playerClass} Build
+                </span>
+              )}
+            </div>
             
             <div className="min-h-[36px] flex items-end">
               <AnimatePresence>
@@ -148,9 +166,17 @@ Gadgets:
         <GenerateButton />
 
         {/* Total Generations Counter */}
-        <div className="flex flex-col items-center mb-8 gap-1">
-          <p className="text-xs md:text-sm text-gray-500 font-bold uppercase tracking-widest">Total Generated Loadouts</p>
-          <p className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink to-cyan drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+        <div className="flex flex-col items-center mb-8 gap-1 px-6 py-2.5 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-sm">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <p className="text-[10px] md:text-xs text-gray-400 font-bold uppercase tracking-widest">
+              Total Generated Loadouts
+            </p>
+          </div>
+          <p className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink via-purple-300 to-cyan drop-shadow-[0_0_15px_rgba(255,0,85,0.4)] tracking-wider">
             {totalGenerations.toLocaleString()}
           </p>
         </div>

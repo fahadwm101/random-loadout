@@ -19,27 +19,30 @@ export function GenerateButton() {
     setTimeout(() => {
       generateLoadout();
       setIsRolling(false);
-    }, 2000);
+    }, 800);
   };
 
   return (
-    <div className="flex justify-center mt-12 mb-8">
+    <div className="flex justify-center mt-12 mb-8 relative">
+      {/* Background glow behind button */}
+      <div className="absolute inset-0 max-w-xs mx-auto bg-gradient-to-r from-pink to-cyan opacity-20 blur-2xl pointer-events-none rounded-full transition-all group-hover:opacity-40" />
+
       <button
         onClick={handleGenerate}
         disabled={isRolling || isInvalid}
-        className={`cyber-button group relative px-12 py-5 rounded-xl font-black text-2xl uppercase tracking-[0.2em] overflow-hidden transition-all
+        className={`cyber-button group relative px-10 py-4 md:px-14 md:py-5 rounded-2xl font-black text-xl md:text-2xl uppercase tracking-[0.25em] overflow-hidden transition-all duration-300 shadow-2xl cursor-pointer
           ${isInvalid 
-            ? 'bg-red-500/20 text-red-500/50 cursor-not-allowed border border-red-500/20 transform scale-95'
+            ? 'bg-red-500/20 text-red-500/50 cursor-not-allowed border border-red-500/30 transform scale-95'
             : isRolling 
-              ? 'bg-pink/50 text-white/50 cursor-not-allowed transform scale-95' 
-              : 'bg-pink text-white hover:scale-105 active:scale-95'
+              ? 'bg-pink/60 text-white/70 cursor-not-allowed transform scale-95 shadow-[0_0_25px_rgba(255,0,85,0.4)]' 
+              : 'bg-gradient-to-r from-[#ff0055] via-[#ff226e] to-[#ff0055] text-white hover:scale-105 active:scale-95 hover:shadow-[0_0_40px_rgba(255,0,85,0.7)] border border-pink/50'
           }`}
       >
-        {!isInvalid && (
-          <div className="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[length:200%_auto] animate-gradient" />
+        {!isInvalid && !isRolling && (
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
         )}
         
-        <span className="relative z-10 flex items-center gap-4">
+        <span className="relative z-10 flex items-center gap-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
           {isInvalid ? (
             <>
               <span className="text-xl">⚠️</span>
@@ -47,17 +50,17 @@ export function GenerateButton() {
             </>
           ) : isRolling ? (
             <>
-              <div className="relative w-8 h-8 animate-spin-slow">
+              <div className="relative w-7 h-7 md:w-8 md:h-8 animate-spin">
                 <Image src="/web.p.png" alt="Logo" fill className="object-contain" />
               </div>
-              Generating...
+              <span>GENERATING...</span>
             </>
           ) : (
             <>
-              <div className="relative w-8 h-8 group-hover:scale-110 transition-transform">
-                <Image src="/web.p.png" alt="Logo" fill className="object-contain" />
+              <div className="relative w-7 h-7 md:w-8 md:h-8 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
+                <Image src="/web.p.png" alt="Logo" fill className="object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
               </div>
-              RANDOM
+              <span>RANDOM</span>
             </>
           )}
         </span>

@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLoadoutStore } from '@/store/useLoadoutStore';
 import { GAME_DATA, Item } from '@/lib/data';
@@ -30,13 +31,20 @@ export function FilterModal({ isOpen, onClose }: FilterModalProps) {
               key={item.id}
               onClick={() => toggleExcludeItem(item.id)}
               className={clsx(
-                "relative p-2 text-xs md:text-sm rounded-lg border transition-all flex items-center justify-between text-left",
+                "relative p-2 text-xs md:text-sm rounded-lg border transition-all flex items-center justify-between text-left gap-2",
                 isExcluded 
                   ? "border-red-500/50 bg-red-500/10 text-gray-400 opacity-60" 
                   : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/30 text-white"
               )}
             >
-              <span className="truncate pr-2">{item.name}</span>
+              <div className="flex items-center gap-2 truncate pr-1">
+                {item.icon && (
+                  <div className="relative w-5 h-6 rounded overflow-hidden shrink-0 border border-white/20">
+                    <Image src={item.icon} alt={item.name} fill className="object-cover" sizes="20px" />
+                  </div>
+                )}
+                <span className="truncate">{item.name}</span>
+              </div>
               {isExcluded && <Ban className="w-4 h-4 text-red-500 flex-shrink-0" />}
             </button>
           );
