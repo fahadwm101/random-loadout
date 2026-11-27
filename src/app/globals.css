@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-outfit), sans-serif;
-  --color-background: #0a0a0a;
-  --color-foreground: #ffffff;
-  --color-pink: #ff0055;
-  --color-cyan: #00ffff;
-  --color-card: rgba(25, 25, 25, 0.4);
-  --color-card-border: rgba(255, 255, 255, 0.1);
+  --font-sans: var(--font-pixel), var(--font-outfit), monospace, sans-serif;
+  --font-pixel: var(--font-pixel), monospace;
+  --color-background: #efefee;
+  --color-foreground: #535353;
+  --color-pink: #535353;
+  --color-cyan: #535353;
+  --color-card: #ffffff;
+  --color-card-border: #535353;
   --animate-spin-fast: spin 0.2s linear infinite;
 }
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ffffff;
+  --background: #efefee;
+  --foreground: #535353;
 }
 
 html, body {
@@ -21,9 +22,8 @@ html, body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  /* Firefox */
   scrollbar-width: thin;
-  scrollbar-color: var(--color-pink) #0a0a0a;
+  scrollbar-color: #535353 #efefee;
 }
 
 /* Chrome, Safari, and Edge */
@@ -32,69 +32,86 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #efefee;
+  border-left: 1px solid #dadada;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--color-pink);
-  border-radius: 20px;
-  border: 2px solid #0a0a0a;
+  background-color: #535353;
+  border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #ff3377;
+  background-color: #2c2c2c;
 }
 
 body::-webkit-scrollbar {
   width: 8px;
 }
 
+/* Retro Chrome Dino card & panel styling */
 .glass {
-  background: var(--color-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-card-border);
+  background: #ffffff;
+  border: 2px solid #535353;
+  box-shadow: 4px 4px 0px 0px #535353;
 }
 
 .cyber-button {
-  box-shadow: 0 0 15px rgba(255, 0, 85, 0.4), inset 0 0 10px rgba(255, 0, 85, 0.2);
-  transition: all 0.3s ease;
+  box-shadow: 0 5px 0 0 #2b2b2b;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
 }
 
-.cyber-button:hover {
-  box-shadow: 0 0 25px rgba(255, 0, 85, 0.7), inset 0 0 15px rgba(255, 0, 85, 0.4);
+.cyber-button:hover:not(:disabled) {
   transform: translateY(-2px);
+  box-shadow: 0 7px 0 0 #2b2b2b;
 }
 
-@keyframes shine {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+.cyber-button:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 0 #2b2b2b;
 }
 
-.animate-shine {
-  animation: shine 4s linear infinite;
-  background-size: 200% auto;
-}
-
-/* Physical button utilities */
+/* Physical pixel button utilities */
 .physical-button {
-  box-shadow: 0 4px 0 0 var(--btn-shadow-color, #333), 0 4px 10px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 0 0 #535353;
   transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .physical-button:active,
 .physical-button.is-active {
   transform: translateY(4px);
-  box-shadow: 0 0px 0 0 var(--btn-shadow-color, #333), 0 0px 10px rgba(0,0,0,0.5);
-}
-
-.physical-button.is-active {
-  box-shadow: 0 0px 0 0 var(--btn-shadow-color, #333), 0 0px 15px var(--btn-shadow-color, #333);
+  box-shadow: 0 0px 0 0 #535353;
 }
 
 .mesh-bg {
-  background-color: #0a0a0a;
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(340, 100%, 50%, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(180, 100%, 50%, 0.1) 0px, transparent 50%);
+  background-color: #efefee;
+  background-image: radial-gradient(#dadada 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes dino-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+.animate-dino-hop {
+  animation: dino-hop 0.35s steps(4, end) infinite;
+}
+
+@keyframes road-scroll {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: -64px; }
+}
+
+.dino-road-pebbles {
+  background-image:
+    linear-gradient(90deg, #535353 0px, #535353 6px, transparent 6px, transparent 18px, #535353 18px, #535353 20px, transparent 20px, transparent 38px, #535353 38px, #535353 46px, transparent 46px, transparent 64px),
+    linear-gradient(90deg, transparent 8px, #535353 8px, #535353 12px, transparent 12px, transparent 28px, #535353 28px, #535353 31px, transparent 31px, transparent 52px, #535353 52px, #535353 56px, transparent 56px);
+  background-size: 64px 2px, 64px 2px;
+  background-position: 0 3px, 0 8px;
+  background-repeat: repeat-x;
+}
+
+.dino-road-scrolling {
+  animation: road-scroll 0.25s linear infinite;
 }

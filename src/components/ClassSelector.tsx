@@ -1,7 +1,6 @@
 import React from 'react';
 import { PlayerClass } from '@/lib/data';
 import { useLoadoutStore } from '@/store/useLoadoutStore';
-import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
 
 export function ClassSelector() {
@@ -16,39 +15,25 @@ export function ClassSelector() {
   ];
 
   return (
-    <div 
-      className="flex justify-center gap-4 mb-8 p-4 rounded-xl border border-pink/20 bg-black/40"
-      style={{ boxShadow: '0 0 100px 0px rgba(255, 0, 85, 0.08)' }}
-    >
+    <div className="flex justify-center gap-2 sm:gap-3 mb-5 sm:mb-7 p-2 sm:p-3 bg-white border-2 border-[#535353] shadow-[4px_4px_0_0_#535353] w-full max-w-md sm:w-auto sm:max-w-none">
       {classes.map(({ id, label }) => {
         const isSelected = selectedClass === id;
-        const color = id === 'Light' ? 'var(--color-cyan)' : id === 'Medium' ? 'var(--color-pink)' : '#ffb700';
         return (
           <button
             key={id}
             onClick={() => !isRolling && setClass(id)}
             disabled={isRolling}
             className={clsx(
-              "relative px-8 py-3 rounded-lg font-bold tracking-wider uppercase transition-all overflow-hidden physical-button bg-black border border-white/10",
+              "relative flex-1 sm:flex-initial px-3 py-2 sm:px-7 sm:py-2.5 font-bold tracking-wider uppercase transition-all physical-button border-2 border-[#535353]",
               isRolling ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
-              isSelected ? "text-white is-active" : "text-gray-400 hover:text-white"
+              isSelected
+                ? "bg-[#535353] text-white is-active"
+                : "bg-[#efefee] text-[#535353] hover:bg-[#e2e2e0]"
             )}
-            style={{ '--btn-shadow-color': color } as React.CSSProperties}
           >
-            {isSelected && (
-              <motion.div
-                layoutId="activeClass"
-                className="absolute inset-0 border"
-                initial={false}
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                style={{ 
-                  borderRadius: 8,
-                  backgroundColor: `color-mix(in srgb, ${color} 20%, transparent)`,
-                  borderColor: color
-                }}
-              />
-            )}
-            <span className="relative z-10 text-lg md:text-xl font-black">{label}</span>
+            <span className="relative z-10 text-xs sm:text-base md:text-lg font-bold">
+              {label}
+            </span>
           </button>
         );
       })}

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51" height="100" viewBox="0 0 51 100" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Cactus04">
+<g id="Union">
+<use xlink:href="#stroke0_0_819" fill="#535353"/>
+<mask id="stroke1_0_819" maskUnits="userSpaceOnUse" x="0" y="0" width="51" height="100" fill="black">
+<rect fill="white" width="51" height="100"/>
+<use xlink:href="#stroke0_0_819"/>
+</mask>
+<path d="M32 96V78H38H40V76H42V74H44H46V42H44V40H42H40V42H38V71H32V4H30V2H20V4H18V54H12V28H10V26H8H6H4V28H2V58H4V60H6V62H8V64H10H12H18V94H14V96H18H20H30H32ZM32 96H34V98H32V96ZM12 94H10V96H12V94ZM40 90H38V92H40V90ZM47 95H49V97H47V95Z" stroke-width="4" stroke="#F7F7F7" mask="url(#stroke1_0_819)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_819" d="M20 2H30V4H32V71H38V42H40V40H42H44V42H46V74H44H42V76H40V78H38H32V96H30H20H18H14V94H18V64H12H10H8V62H6V60H4V58H2V28H4V26H6H8H10V28H12V54H18V4H20V2ZM32 96H34V98H32V96ZM10 94H12V96H10V94ZM38 90H40V92H38V90ZM49 95H47V97H49V95Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

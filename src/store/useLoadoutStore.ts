@@ -24,6 +24,7 @@ interface LoadoutState {
   setIsRolling: (rolling: boolean) => void;
   excludedItemIds: string[];
   toggleExcludeItem: (itemId: string) => void;
+  clearExclusions: () => void;
 }
 
 export function getValidClasses(excludedItemIds: string[]): PlayerClass[] {
@@ -39,6 +40,8 @@ export function getValidClasses(excludedItemIds: string[]): PlayerClass[] {
 
 
 
+const HISTORY_LIMIT = 7;
+
 // Cryptographically secure random number between [0, 1)
 function getCryptoRandom(): number {
   if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
@@ -49,64 +52,85 @@ function getCryptoRandom(): number {
   return Math.random();
 }
 
-// Fisher-Yates shuffle with cryptographic entropy
+// Fisher-Yates shuffle with cryptographic entropy (multi-pass for extra mixing)
 function cryptoShuffle<T>(items: T[]): T[] {
   const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(getCryptoRandom() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(getCryptoRandom() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
   }
   return arr;
 }
 
-// Get item IDs from the immediately preceding loadout only (to avoid repetitive consecutive rolls without starving the pool)
-function getLastLoadoutItemIds(history: Loadout[]): Set<string> {
-  const ids = new Set<string>();
-  if (history.length > 0) {
-    const last = history[0];
-    ids.add(last.weapon.id);
-    ids.add(last.specialization.id);
-    last.gadgets.forEach(g => ids.add(g.id));
+// Pick class with cryptographic randomness while avoiding streaks across recent rolls
+function pickRandomClass(validClasses: PlayerClass[], history: Loadout[]): PlayerClass {
+  if (validClasses.length === 1) return validClasses[0];
+
+  const recent = history.slice(0, HISTORY_LIMIT);
+  // Prevent 3 identical classes in a row if other classes are available
+  let candidateClasses = validClasses;
+  if (recent.length >= 2 && recent[0].playerClass === recent[1].playerClass) {
+    const others = validClasses.filter(c => c !== recent[0].playerClass);
+    if (others.length > 0) candidateClasses = others;
   }
-  return ids;
-}
 
-// True high-entropy random selection with gentle repetition dampening
-function getRandomItem(items: Item[], lastItemIds: Set<string>): Item {
-  if (items.length === 0) return items[0];
-  if (items.length === 1) return items[0];
+  const counts = new Map<PlayerClass, number>();
+  candidateClasses.forEach(c => counts.set(c, 0));
+  recent.forEach(h => {
+    if (counts.has(h.playerClass)) {
+      counts.set(h.playerClass, (counts.get(h.playerClass) ?? 0) + 1);
+    }
+  });
 
-  const pool = cryptoShuffle(items);
+  const shuffled = cryptoShuffle(candidateClasses);
   let totalWeight = 0;
-  const weighted = pool.map(item => {
-    // Only 40% dampening on the immediate previous roll so items can genuinely re-appear naturally
-    const weight = lastItemIds.has(item.id) ? 0.6 : 1.0;
+  const weighted = shuffled.map(cls => {
+    const count = counts.get(cls) ?? 0;
+    const weight = 1 / (1 + count * 0.6);
     totalWeight += weight;
-    return { item, weight };
+    return { cls, weight };
   });
 
   let r = getCryptoRandom() * totalWeight;
-  for (const { item, weight } of weighted) {
+  for (const { cls, weight } of weighted) {
     r -= weight;
-    if (r <= 0) {
-      return item;
-    }
+    if (r <= 0) return cls;
   }
-  return pool[0];
+  return shuffled[0];
 }
 
-// Pick 3 completely unique, fairly distributed gadgets
-function getRandomGadgets(items: Item[], lastItemIds: Set<string>): [Item, Item, Item] {
-  const selectedGadgets: Item[] = [];
-  let availableItems = cryptoShuffle(items);
+// Pick `count` unique items while strictly avoiding items from the last 7 loadouts whenever available.
+// If fewer than `count` completely fresh items exist (e.g., only 4 specializations per class or heavy exclusions),
+// gradually relax the lookback window from 6 down to 0 so the most recent rolls are still avoided first.
+function pickNonRepeatingItems(
+  validItems: Item[],
+  count: number,
+  recentLoadouts: Loadout[],
+  getKeysFromLoadout: (loadout: Loadout) => string[]
+): Item[] {
+  const selected: Item[] = [];
+  const selectedNames = new Set<string>();
 
-  for (let i = 0; i < 3 && availableItems.length > 0; i++) {
-    const selected = getRandomItem(availableItems, lastItemIds);
-    selectedGadgets.push(selected);
-    availableItems = availableItems.filter(item => item.id !== selected.id);
+  for (let windowSize = recentLoadouts.length; windowSize >= 0 && selected.length < count; windowSize--) {
+    const usedKeys = new Set<string>();
+    for (let i = 0; i < windowSize; i++) {
+      getKeysFromLoadout(recentLoadouts[i]).forEach(k => usedKeys.add(k));
+    }
+
+    const candidates = cryptoShuffle(
+      validItems.filter(item => !selectedNames.has(item.name) && !usedKeys.has(item.name))
+    );
+
+    for (const item of candidates) {
+      if (selected.length >= count) break;
+      selected.push(item);
+      selectedNames.add(item.name);
+    }
   }
 
-  return selectedGadgets as [Item, Item, Item];
+  return selected;
 }
 
 export const useLoadoutStore = create<LoadoutState>()(
@@ -129,6 +153,8 @@ export const useLoadoutStore = create<LoadoutState>()(
       : [...state.excludedItemIds, itemId]
   })),
 
+  clearExclusions: () => set({ excludedItemIds: [] }),
+
   generateLoadout: () => {
     const { history, excludedItemIds } = get();
     
@@ -137,9 +163,8 @@ export const useLoadoutStore = create<LoadoutState>()(
       return; // Safe guard
     }
     
-    // Pick class with cryptographic randomness among valid classes
-    const shuffledClasses = cryptoShuffle(validClasses);
-    const randomClass = shuffledClasses[0];
+    const recentHistory = history.slice(0, HISTORY_LIMIT);
+    const randomClass = pickRandomClass(validClasses, recentHistory);
     
     set({ selectedClass: randomClass });
     const classData = GAME_DATA[randomClass];
@@ -148,12 +173,15 @@ export const useLoadoutStore = create<LoadoutState>()(
     const validWeapons = classData.weapons.filter(w => !excludedItemIds.includes(w.id));
     const validGadgets = classData.gadgets.filter(g => !excludedItemIds.includes(g.id));
 
-    const lastItemIds = getLastLoadoutItemIds(history);
-
-    // Pick truly random items with high-entropy cryptographic distribution
-    const randomSpec = getRandomItem(validSpecs, lastItemIds);
-    const randomWeapon = getRandomItem(validWeapons, lastItemIds);
-    const randomGadgets = getRandomGadgets(validGadgets, lastItemIds);
+    // Pick truly random items avoiding any repeat from the last 7 loadouts
+    const [randomSpec] = pickNonRepeatingItems(validSpecs, 1, recentHistory, l => [l.specialization.name]);
+    const [randomWeapon] = pickNonRepeatingItems(validWeapons, 1, recentHistory, l => [l.weapon.name]);
+    const randomGadgets = pickNonRepeatingItems(
+      validGadgets,
+      3,
+      recentHistory,
+      l => l.gadgets.map(g => g.name)
+    ) as [Item, Item, Item];
 
     const newLoadout: Loadout = {
       id: Math.random().toString(36).substring(2, 9),
@@ -166,7 +194,7 @@ export const useLoadoutStore = create<LoadoutState>()(
 
     set((state) => ({
       currentLoadout: newLoadout,
-      history: [newLoadout, ...state.history].slice(0, 5), // Keep only last 5
+      history: [newLoadout, ...state.history].slice(0, HISTORY_LIMIT), // Keep last 7
       totalGenerations: state.totalGenerations + 1, // Optimistic UI update
     }));
 
@@ -197,7 +225,10 @@ export const useLoadoutStore = create<LoadoutState>()(
     }),
     {
       name: 'loadout-storage',
-      partialize: (state) => ({ totalGenerations: state.totalGenerations }), // Only persist totalGenerations
+      partialize: (state) => ({
+        totalGenerations: state.totalGenerations,
+        excludedItemIds: state.excludedItemIds,
+      }),
     }
   )
 );

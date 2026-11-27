@@ -17,83 +17,79 @@ export function SlotCard({ label, item }: SlotCardProps) {
   const getIcon = (type?: string) => {
     switch (type) {
       case 'weapon':
-        return <Crosshair className="w-6 h-6 md:w-8 md:h-8 text-cyan" />;
+        return <Crosshair className="w-6 h-6 md:w-8 md:h-8 text-[#535353]" />;
       case 'specialization':
-        return <Shield className="w-6 h-6 md:w-8 md:h-8 text-pink" />;
+        return <Shield className="w-6 h-6 md:w-8 md:h-8 text-[#535353]" />;
       case 'gadget':
-        return <Wrench className="w-6 h-6 md:w-8 md:h-8 text-gray-400" />;
+        return <Wrench className="w-6 h-6 md:w-8 md:h-8 text-[#757575]" />;
       default:
-        return <Crosshair className="w-6 h-6 md:w-8 md:h-8 text-gray-600" />;
+        return <Crosshair className="w-6 h-6 md:w-8 md:h-8 text-[#9e9e9e]" />;
     }
   };
 
   const getBadgeStyle = (lbl: string) => {
-    if (lbl.includes('Specialization')) {
-      return 'text-pink bg-pink/10 border-pink/30 shadow-[0_0_10px_rgba(255,0,85,0.15)]';
+    if (lbl.includes('Specialization') || lbl.includes('Weapon')) {
+      return 'bg-[#535353] text-white border-2 border-[#535353]';
     }
-    if (lbl.includes('Weapon')) {
-      return 'text-cyan bg-cyan/10 border-cyan/30 shadow-[0_0_10px_rgba(0,255,255,0.15)]';
-    }
-    return 'text-amber-400 bg-amber-400/10 border-amber-400/30 shadow-[0_0_10px_rgba(251,191,36,0.15)]';
+    return 'bg-[#efefee] text-[#535353] border-2 border-[#535353]';
   };
 
   return (
-    <div className="flex flex-col gap-2 w-full h-full">
+    <div className="flex flex-col gap-1.5 sm:gap-2 w-full h-full">
       <div className="flex justify-center">
-        <span className={`text-[10px] md:text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getBadgeStyle(label)}`}>
+        <span className={`text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wider px-2 py-0.5 ${getBadgeStyle(label)}`}>
           {label}
         </span>
       </div>
       <motion.div 
-        className="glass rounded-2xl p-3 md:p-5 flex flex-col items-center justify-between min-h-[9rem] md:min-h-[14rem] relative overflow-hidden group w-full border border-white/10 hover:border-cyan/50 hover:shadow-[0_0_35px_rgba(0,255,255,0.25)] transition-all duration-300 bg-gradient-to-b from-white/[0.04] to-transparent"
-        whileHover={{ scale: 1.02 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        className="bg-white border-2 border-[#535353] shadow-[4px_4px_0_0_#535353] p-2.5 sm:p-3 md:p-4 flex flex-col items-center justify-between min-h-[8.5rem] sm:min-h-[10.5rem] md:min-h-[13.5rem] relative overflow-hidden group w-full hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#535353] transition-all duration-150"
+        whileHover={{ y: -2 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       >
         <AnimatePresence mode="popLayout">
           {isRolling ? (
             <motion.div
               key="rolling"
-              initial={{ y: 20, opacity: 0, scale: 0.9 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: -20, opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.1, ease: "easeOut" }}
-              className="flex flex-col items-center gap-2 md:gap-3 w-full h-full justify-center"
+              initial={{ y: 12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -12, opacity: 0 }}
+              transition={{ duration: 0.08, ease: "easeOut" }}
+              className="flex flex-col items-center gap-1.5 sm:gap-2 md:gap-3 w-full h-full justify-center"
             >
                <SpinningContent selectedClass={selectedClass} label={label} getIcon={getIcon} />
             </motion.div>
           ) : item ? (
             <motion.div
               key={item.id}
-              initial={{ y: 40, opacity: 0, scale: 0.95 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: -20, opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.4, type: "spring", bounce: 0.3 }}
-              className="flex flex-col items-center gap-2 md:gap-3 w-full h-full justify-center"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -12, opacity: 0 }}
+              transition={{ duration: 0.25, type: "spring", bounce: 0.2 }}
+              className="flex flex-col items-center gap-1.5 sm:gap-2 md:gap-3 w-full h-full justify-center"
             >
               {item.icon ? (
-                <div className="relative w-16 h-20 md:w-20 md:h-25 rounded-xl overflow-hidden border border-white/20 group-hover:border-cyan/60 shadow-lg group-hover:shadow-[0_0_20px_rgba(0,255,255,0.3)] transition-all duration-300 shrink-0">
+                <div className="relative w-14 h-[70px] sm:w-16 sm:h-20 md:w-20 md:h-25 overflow-hidden border-2 border-[#535353] bg-[#efefee] shrink-0">
                   <Image
                     src={item.icon}
                     alt={item.name}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 768px) 64px, 80px"
+                    sizes="(max-width: 640px) 56px, (max-width: 768px) 64px, 80px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-white/10 pointer-events-none" />
                 </div>
               ) : (
-                <div className="p-3 md:p-4 rounded-xl bg-white/5 border border-white/10 group-hover:border-pink/50 transition-colors shrink-0">
+                <div className="p-2.5 sm:p-3 md:p-4 bg-[#efefee] border-2 border-[#535353] shrink-0">
                   {getIcon(item.type)}
                 </div>
               )}
               <div className="text-center w-full px-1 overflow-hidden flex flex-col items-center justify-end mt-auto h-auto">
                 <h3 
-                  className="font-black text-sm md:text-base text-white truncate w-full block leading-tight tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" 
+                  className="font-bold text-xs sm:text-sm md:text-base text-[#535353] truncate w-full block leading-tight" 
                   title={item.name}
                 >
                   {item.name}
                 </h3>
-                <p className="text-[9px] md:text-[11px] text-gray-400 uppercase tracking-widest mt-1 truncate w-full block font-semibold">
+                <p className="text-[8px] sm:text-[9px] md:text-[10px] text-[#888888] uppercase tracking-widest mt-0.5 sm:mt-1 truncate w-full block">
                   {item.type}
                 </p>
               </div>
@@ -104,28 +100,22 @@ export function SlotCard({ label, item }: SlotCardProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex flex-col items-center justify-center text-gray-500 h-full w-full py-4"
+              className="flex flex-col items-center justify-center text-[#757575] h-full w-full py-2 sm:py-4"
             >
-              <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl border border-dashed border-white/15 flex items-center justify-center text-xl md:text-2xl text-gray-500 mb-2 group-hover:border-pink/40 group-hover:text-pink/60 transition-colors animate-pulse">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 border-2 border-dashed border-[#bdbdbd] bg-[#efefee]/60 flex items-center justify-center text-lg sm:text-xl md:text-2xl text-[#535353] mb-1.5 sm:mb-2 group-hover:border-[#535353] transition-colors">
                 ?
               </div>
-              <div className="text-[9px] md:text-[11px] uppercase tracking-widest text-center mt-auto font-bold text-gray-500">
+              <div className="text-[8px] sm:text-[9px] md:text-[10px] uppercase tracking-widest text-center mt-auto font-bold text-[#888888]">
                 Awaiting Roll
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Cyberpunk accent lines */}
-        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-pink/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-        <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
       </motion.div>
     </div>
   );
 }
 
-// Sub-component specifically to handle the fast interval state changes strictly within itself
-// This fixes cascading render errors since it's mounted/unmounted purely by the parent's `isRolling` state
 function SpinningContent({ selectedClass, label, getIcon }: { selectedClass: PlayerClass, label: string, getIcon: (type?: string) => React.ReactNode }) {
   const excludedItemIds = useLoadoutStore((state) => state.excludedItemIds);
 
@@ -139,7 +129,7 @@ function SpinningContent({ selectedClass, label, getIcon }: { selectedClass: Pla
       items = GAME_DATA[selectedClass].gadgets;
     }
     const filtered = items.filter(item => !excludedItemIds.includes(item.id));
-    return filtered.length > 0 ? filtered : items; // Fallback if all excluded
+    return filtered.length > 0 ? filtered : items;
   }, [label, selectedClass, excludedItemIds]);
 
   const [spinItem, setSpinItem] = useState<Item>(() => {
@@ -159,25 +149,25 @@ function SpinningContent({ selectedClass, label, getIcon }: { selectedClass: Pla
   return (
     <>
       {spinItem.icon ? (
-        <div className="relative w-16 h-20 md:w-20 md:h-25 rounded-xl overflow-hidden border border-white/20 blur-[0.5px] transition-all shrink-0">
+        <div className="relative w-14 h-[70px] sm:w-16 sm:h-20 md:w-20 md:h-25 overflow-hidden border-2 border-[#535353] opacity-80 shrink-0">
           <Image
             src={spinItem.icon}
             alt={spinItem.name}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 64px, 80px"
+            sizes="(max-width: 640px) 56px, (max-width: 768px) 64px, 80px"
           />
         </div>
       ) : (
-        <div className="p-2 md:p-3 rounded-full bg-white/5 border border-white/10 transition-colors shrink-0 blur-[1px]">
+        <div className="p-2.5 sm:p-3 bg-[#efefee] border-2 border-[#535353] shrink-0 opacity-80">
           {getIcon(spinItem.type)}
         </div>
       )}
-      <div className="text-center w-full px-1 overflow-hidden flex flex-col items-center justify-end mt-auto h-auto blur-[1px]">
-        <h3 className="font-bold text-sm md:text-lg text-white/70 truncate w-full block leading-tight">
+      <div className="text-center w-full px-1 overflow-hidden flex flex-col items-center justify-end mt-auto h-auto opacity-75">
+        <h3 className="font-bold text-xs sm:text-sm md:text-base text-[#535353] truncate w-full block leading-tight">
           {spinItem.name}
         </h3>
-        <p className="text-[9px] md:text-xs text-gray-500 uppercase tracking-wider mt-1 md:mt-2 truncate w-full block leading-none">
+        <p className="text-[8px] sm:text-[9px] md:text-[10px] text-[#888888] uppercase tracking-widest mt-0.5 sm:mt-1 truncate w-full block leading-none">
           {spinItem.type}
         </p>
       </div>

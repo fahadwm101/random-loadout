@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="88" height="94" viewBox="0 0 88 94" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="T-Rex">
+<g id="Union">
+<use xlink:href="#stroke0_0_671" fill="#535353"/>
+<mask id="stroke1_0_671" maskUnits="userSpaceOnUse" x="0" y="0" width="88" height="94" fill="black">
+<rect fill="white" width="88" height="94"/>
+<use xlink:href="#stroke0_0_671"/>
+</mask>
+<path d="M80 4H48V8H44V26V30V34H40V38H34V42H28V46H24V50H16V46H12V42H8V38V34H4V38V42V46V50V54V58H8V62H12V66H16V70H20V74H24V78V82V86V90H32V86H28V82H32V78H36V74H40V78H44V82V86V90H52V86H48V82V78V74V70H52V66H56V62V58H60V54V50V46H64V50H68V46V42H60V38V34H76V30H64V26H84V8H80V4Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_671)"/>
+</g>
+<rect id="Rectangle 31" x="52" y="10" width="4" height="4" fill="white"/>
+</g>
+<defs>
+<path id="stroke0_0_671" d="M48 4H80V8H84V26H64V30H76V34H60V38V42H68V46V50H64V46H60V50V54V58H56V62V66H52V70H48V74V78V82V86H52V90H44V86V82V78H40V74H36V78H32V82H28V86H32V90H24V86V82V78V74H20V70H16V66H12V62H8V58H4V54V50V46V42V38V34H8V38V42H12V46H16V50H24V46H28V42H34V38H40V34H44V30V26V8H48V4Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

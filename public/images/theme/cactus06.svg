@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="70" viewBox="0 0 34 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cactus06">
+<g id="Union">
+<path d="M20 2H14V4H12V32H8V10H6V8H4V10H2V34H4V36H6V38H8H12V68H14H20H22V42H26H28V40H30V38H32V12H30V10H28V12H26V36H22V4H20V2Z" fill-rule="evenodd" clip-rule="evenodd" fill="#535353"/>
+<mask id="stroke0_0_758" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="70" fill="black">
+<rect fill="white" width="34" height="70"/>
+<path d="M20 2H14V4H12V32H8V10H6V8H4V10H2V34H4V36H6V38H8H12V68H14H20H22V42H26H28V40H30V38H32V12H30V10H28V12H26V36H22V4H20V2Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M14 2H20V4H22V36H26V12H28V10H30V12H32V38H30V40H28V42H26H22V68H20H14H12V38H8H6V36H4V34H2V10H4V8H6V10H8V32H12V4H14V2Z" stroke-width="4" stroke="#F7F7F7" mask="url(#stroke0_0_758)"/>
+</g>
+</g>
+</svg>

@@ -9,67 +9,57 @@ export function RecentLoadouts() {
   if (history.length === 0) return null;
 
   return (
-    <div className="w-full max-w-5xl mt-12 mb-8">
-      <div className="flex items-center justify-between mb-4 px-2">
-        <h3 className="text-xs md:text-sm font-bold uppercase tracking-widest text-white/50">
+    <div className="w-full max-w-5xl mt-8 sm:mt-10 mb-8">
+      <div className="flex items-center justify-between mb-3 px-1">
+        <h3 className="text-xs md:text-sm font-bold uppercase tracking-widest text-[#535353]">
           Recent Loadouts
         </h3>
-        <span className="text-[10px] md:text-xs text-gray-500 font-semibold uppercase tracking-wider">
+        <span className="text-[10px] md:text-xs text-[#757575] font-bold uppercase tracking-wider bg-white border border-[#535353] px-2 py-0.5">
           Last {history.length} Rolls
         </span>
       </div>
       
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2.5">
         <AnimatePresence>
           {history.map((loadout, index) => (
             <motion.div
               key={loadout.id}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="group relative bg-black/60 border border-white/10 rounded-xl p-3 md:p-4 hover:border-white/20 transition-all overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4 shadow-lg backdrop-blur-md"
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, delay: index * 0.04 }}
+              className="group relative bg-white border-2 border-[#535353] shadow-[3px_3px_0_0_#535353] p-3 md:p-4 hover:bg-[#f7f7f6] transition-colors overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4"
             >
-              {/* Class Background indicator */}
-              <div 
-                className={`absolute inset-y-0 left-0 w-1.5 opacity-70 group-hover:opacity-100 transition-opacity ${
-                  loadout.playerClass === 'Light' ? 'bg-cyan shadow-[0_0_10px_rgba(0,255,255,0.8)]' :
-                  loadout.playerClass === 'Medium' ? 'bg-pink shadow-[0_0_10px_rgba(255,0,85,0.8)]' :
-                  'bg-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.8)]'
-                }`}
-              />
+              {/* Retro left bar indicator */}
+              <div className="absolute inset-y-0 left-0 w-1.5 bg-[#535353] opacity-80 group-hover:opacity-100 transition-opacity" />
 
               {/* Class & Main Items */}
-              <div className="flex items-center gap-3 md:gap-4 pl-3">
-                <span className={`text-xs md:text-sm font-black uppercase tracking-wider px-2 py-0.5 rounded border ${
-                  loadout.playerClass === 'Light' ? 'text-cyan bg-cyan/10 border-cyan/30' :
-                  loadout.playerClass === 'Medium' ? 'text-pink bg-pink/10 border-pink/30' :
-                  'text-yellow-400 bg-yellow-400/10 border-yellow-400/30'
-                }`}>
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4 pl-2.5 sm:pl-3 w-full md:w-auto">
+                <span className="text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider px-2 py-0.5 bg-[#535353] text-white shrink-0">
                   {loadout.playerClass}
                 </span>
                 
-                <div className="flex items-center gap-2 md:gap-3">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     {loadout.specialization.icon && (
-                      <div className="relative w-5 h-6 rounded overflow-hidden border border-white/20 shrink-0">
+                      <div className="relative w-4 h-5 sm:w-5 sm:h-6 overflow-hidden border border-[#535353] shrink-0">
                         <Image src={loadout.specialization.icon} alt={loadout.specialization.name} fill className="object-cover" sizes="20px" />
                       </div>
                     )}
-                    <span className="text-white/90 text-xs md:text-sm font-bold truncate max-w-[110px] md:max-w-none">
+                    <span className="text-[#535353] text-xs md:text-sm font-bold truncate">
                       {loadout.specialization.name}
                     </span>
                   </div>
 
-                  <span className="text-white/20 text-xs">•</span>
+                  <span className="text-[#9e9e9e] text-xs">•</span>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     {loadout.weapon.icon && (
-                      <div className="relative w-5 h-6 rounded overflow-hidden border border-white/20 shrink-0">
+                      <div className="relative w-4 h-5 sm:w-5 sm:h-6 overflow-hidden border border-[#535353] shrink-0">
                         <Image src={loadout.weapon.icon} alt={loadout.weapon.name} fill className="object-cover" sizes="20px" />
                       </div>
                     )}
-                    <span className="text-white text-xs md:text-sm font-bold truncate max-w-[120px] md:max-w-none">
+                    <span className="text-[#2c2c2c] text-xs md:text-sm font-bold truncate">
                       {loadout.weapon.name}
                     </span>
                   </div>
@@ -77,15 +67,15 @@ export function RecentLoadouts() {
               </div>
 
               {/* Gadgets */}
-              <div className="flex items-center gap-2 pl-3 md:pl-0 w-full md:w-auto overflow-x-auto">
+              <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 pl-2.5 sm:pl-3 md:pl-0 w-full md:w-auto">
                 {loadout.gadgets.map((gadget, i) => (
-                  <div key={`${loadout.id}-g-${i}`} className="flex items-center gap-1.5 bg-white/5 rounded-lg px-2.5 py-1 border border-white/5 shrink-0">
+                  <div key={`${loadout.id}-g-${i}`} className="flex items-center gap-1 sm:gap-1.5 bg-[#efefee] px-2 py-1 border border-[#535353] min-w-0">
                     {gadget.icon && (
-                      <div className="relative w-4 h-5 rounded overflow-hidden border border-white/10 shrink-0">
+                      <div className="relative w-3.5 h-4 sm:w-4 sm:h-5 overflow-hidden border border-[#535353]/60 shrink-0">
                         <Image src={gadget.icon} alt={gadget.name} fill className="object-cover" sizes="16px" />
                       </div>
                     )}
-                    <span className="text-white/70 text-[10px] md:text-xs font-semibold truncate max-w-[90px] md:max-w-none">
+                    <span className="text-[#535353] text-[10px] md:text-xs font-medium truncate">
                       {gadget.name}
                     </span>
                   </div>
@@ -98,4 +88,3 @@ export function RecentLoadouts() {
     </div>
   );
 }
-

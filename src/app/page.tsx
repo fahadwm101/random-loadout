@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { clsx } from "clsx";
 import { ClassSelector } from "@/components/ClassSelector";
 import { FilterModal } from "@/components/FilterModal";
 import { SlotCard } from "@/components/SlotCard";
@@ -12,6 +11,48 @@ import { useLoadoutStore } from "@/store/useLoadoutStore";
 import { Copy, Check, Settings2, Dices } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+
+function PixelCloud({ className }: { className?: string }) {
+  return (
+    <div className={className} aria-hidden="true">
+      <div className="relative h-[27px] w-[92px]">
+        <div className="absolute bg-[#dadada] inset-[85.19%_78.26%_7.41%_19.57%]" />
+        <div className="absolute bg-[#dadada] inset-[92.59%_0_0_21.74%]" />
+        <div className="absolute bg-[#dadada] inset-[85.19%_0_7.41%_97.83%]" />
+        <div className="absolute bg-[#dadada] inset-[70.37%_2.17%_14.81%_95.65%]" />
+        <div className="absolute bg-[#dadada] inset-[55.56%_6.52%_22.22%_91.3%]" />
+        <div className="absolute bg-[#dadada] inset-[40.74%_13.04%_37.04%_84.78%]" />
+        <div className="absolute bg-[#dadada] inset-[25.93%_23.91%_51.85%_73.91%]" />
+        <div className="absolute bg-[#dadada] inset-[18.52%_30.43%_51.85%_67.39%]" />
+        <div className="absolute bg-[#dadada] inset-[0_36.96%_85.19%_60.87%]" />
+        <div className="absolute bg-[#dadada] inset-[7.41%_32.61%_74.07%_65.22%]" />
+        <div className="absolute bg-[#dadada] inset-[0_43.48%_85.19%_54.35%]" />
+        <div className="absolute bg-[#dadada] inset-[7.41%_54.35%_77.78%_43.48%]" />
+        <div className="absolute bg-[#dadada] inset-[14.81%_56.52%_70.37%_41.3%]" />
+        <div className="absolute bg-[#dadada] inset-[22.22%_60.87%_48.15%_36.96%]" />
+        <div className="absolute bg-[#dadada] inset-[44.44%_67.39%_40.74%_30.43%]" />
+        <div className="absolute bg-[#dadada] inset-[44.44%_63.04%_48.15%_32.61%]" />
+        <div className="absolute bg-[#dadada] inset-[22.22%_58.7%_70.37%_39.13%]" />
+        <div className="absolute bg-[#dadada] inset-[7.41%_45.65%_85.19%_45.65%]" />
+        <div className="absolute bg-[#dadada] inset-[0_39.13%_92.59%_56.52%]" />
+        <div className="absolute bg-[#dadada] inset-[7.41%_34.78%_85.19%_63.04%]" />
+        <div className="absolute bg-[#dadada] inset-[33.33%_26.09%_59.26%_69.57%]" />
+        <div className="absolute bg-[#dadada] inset-[40.74%_15.22%_51.85%_76.09%]" />
+        <div className="absolute bg-[#dadada] inset-[55.56%_8.7%_37.04%_86.96%]" />
+        <div className="absolute bg-[#dadada] inset-[70.37%_4.35%_22.22%_93.48%]" />
+        <div className="absolute bg-[#dadada] inset-[48.15%_32.61%_44.44%_65.22%]" />
+        <div className="absolute bg-[#dadada] inset-[51.85%_69.57%_33.33%_28.26%]" />
+        <div className="absolute bg-[#dadada] inset-[59.26%_84.78%_25.93%_13.04%]" />
+        <div className="absolute bg-[#dadada] inset-[66.67%_86.96%_7.41%_10.87%]" />
+        <div className="absolute bg-[#dadada] inset-[85.19%_95.65%_0_2.17%]" />
+        <div className="absolute bg-[#dadada] inset-[85.19%_89.13%_7.41%_8.7%]" />
+        <div className="absolute bg-[#dadada] inset-[85.19%_93.48%_7.41%_4.35%]" />
+        <div className="absolute bg-[#dadada] inset-[92.59%_97.83%_0_0]" />
+        <div className="absolute bg-[#dadada] inset-[59.26%_71.74%_33.33%_15.22%]" />
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const currentLoadout = useLoadoutStore((state) => state.currentLoadout);
@@ -45,37 +86,64 @@ Gadgets:
   };
 
   return (
-    <main className="min-h-screen p-4 md:p-8 lg:p-16 relative flex flex-col items-center mesh-bg">
-      {/* Background decorations */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-pink/5 blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-cyan/5 blur-[120px]" />
+    <main className="min-h-screen px-3 py-4 sm:p-6 md:p-8 lg:p-14 relative flex flex-col items-center mesh-bg overflow-x-hidden">
+      {/* Subtle T-Rex Game pixel clouds in background sky */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none opacity-80">
+        <PixelCloud className="absolute top-24 left-[6%] scale-90 sm:scale-110" />
+        <PixelCloud className="absolute top-36 right-[8%] scale-75 sm:scale-100" />
+        <PixelCloud className="hidden md:block absolute top-16 left-[35%] scale-90" />
+        <PixelCloud className="hidden lg:block absolute top-64 right-[22%] scale-125" />
       </div>
-      
-      {/* Grid pattern */}
-      <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-10 pointer-events-none" />
+
+      {/* Top Navigation / Utility Bar */}
+      <div className="w-full max-w-6xl relative z-20 flex flex-wrap sm:flex-nowrap justify-between items-center gap-2.5 mb-5 sm:mb-8 lg:mb-4">
+        <button 
+          onClick={() => setIsTeamSplitterOpen(true)}
+          className="text-[#535353] hover:bg-[#535353] hover:text-white transition-colors text-[11px] sm:text-xs md:text-sm tracking-wide font-bold bg-white px-3 py-1.5 border-2 border-[#535353] shadow-[2px_2px_0_0_#535353] active:translate-y-0.5 active:shadow-none group flex items-center gap-1.5 sm:gap-2 cursor-pointer"
+        >
+          <Dices className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:rotate-180 transition-transform duration-500" />
+          <span>Team Splitter</span>
+        </button>
+
+        <div className="order-last sm:order-none w-full sm:w-auto flex justify-center mt-1 sm:mt-0">
+          <span className="text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-widest bg-[#535353] text-white px-3 py-1.5 border-2 border-[#535353] shadow-[2px_2px_0_0_#dadada]">
+            THE GOAT : AKLOL
+          </span>
+        </div>
+
+        <a 
+          href="https://fahadwm101.github.io/FAHAD.GITHUP/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-[#535353] hover:bg-[#535353] hover:text-white transition-colors text-[11px] sm:text-xs md:text-sm tracking-wide font-bold bg-white px-3 py-1.5 border-2 border-[#535353] shadow-[2px_2px_0_0_#535353] active:translate-y-0.5 active:shadow-none group flex items-center gap-1.5 sm:gap-2"
+        >
+          <span className="font-sans">تاج الراس</span>
+          <span className="opacity-80 group-hover:opacity-100 transition-opacity">👑</span>
+        </a>
+      </div>
 
       <div className="w-full max-w-6xl relative z-10 flex flex-col items-center">
         {/* Header Section */}
-        <div className="text-center mb-8 md:mb-12 flex flex-col items-center">
-          <div className="flex flex-col items-center mb-2 md:mb-4">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-gray-500">
+        <div className="text-center mb-5 sm:mb-8 md:mb-10 flex flex-col items-center px-1">
+          <div className="flex flex-col items-center mb-2 sm:mb-3">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.2] text-[#535353]">
               The Finals Random{" "}
-              <span className="text-pink drop-shadow-[0_0_15px_rgba(255,0,85,0.5)] inline-flex items-center gap-2 md:gap-4 ml-1">
+              <span className="bg-[#535353] text-white px-2.5 py-0.5 sm:px-4 sm:py-1 inline-flex items-center gap-1.5 sm:gap-3 md:gap-4 ml-1 align-middle shadow-[4px_4px_0_0_#dadada]">
                 Loadout
-                <div className="relative w-10 h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 drop-shadow-[0_0_15px_rgba(0,229,255,0.3)] shrink-0">
+                <div className="relative w-6 h-6 sm:w-9 sm:h-9 md:w-12 md:h-12 shrink-0">
                   <Image 
                     src="/web.p.png" 
                     alt="Logo" 
                     fill
-                    className="object-contain"
+                    sizes="(max-width: 640px) 24px, (max-width: 768px) 36px, 48px"
+                    className="object-contain brightness-0 invert"
                     priority
                   />
                 </div>
               </span>
             </h1>
           </div>
-          <p className="text-cyan font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase text-xs md:text-sm lg:text-base">
+          <p className="text-[#757575] font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase text-[10px] sm:text-xs md:text-sm">
             For The Finals
           </p>
         </div>
@@ -83,57 +151,44 @@ Gadgets:
         {/* Top: Class Selector */}
         <ClassSelector />
 
-        <div className="flex justify-center w-full mb-8 -mt-4">
+        <div className="flex justify-center w-full mb-5 sm:mb-7 -mt-1 sm:-mt-2">
           <button
             onClick={() => setIsFilterModalOpen(true)}
-            className="flex items-center gap-2 text-xs md:text-sm font-bold uppercase tracking-widest text-pink hover:text-white transition-all bg-pink/10 px-4 py-2 rounded-lg border border-pink/20 hover:border-pink/50 hover:bg-pink/20"
+            className="flex items-center gap-2 text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-widest text-[#535353] hover:text-white transition-all bg-white px-4 py-2 border-2 border-[#535353] shadow-[3px_3px_0_0_#535353] hover:bg-[#535353] active:translate-y-0.5 active:shadow-none cursor-pointer"
           >
-            <Settings2 className="w-4 h-4" />
+            <Settings2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             Customize Filters
           </button>
         </div>
 
         {/* Cards Container with Header */}
-        <div 
-          className="w-full max-w-5xl mt-4 relative bg-black/70 backdrop-blur-xl rounded-2xl p-5 md:p-8 border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.8)]"
-          style={{ boxShadow: '0 0 120px 0px rgba(0, 229, 255, 0.08)' }}
-        >
-          {/* Cyberpunk corner accents */}
-          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan/60 pointer-events-none -translate-x-[1px] -translate-y-[1px]" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-cyan/60 pointer-events-none translate-x-[1px] -translate-y-[1px]" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-pink/60 pointer-events-none -translate-x-[1px] translate-y-[1px]" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-pink/60 pointer-events-none translate-x-[1px] translate-y-[1px]" />
-          
+        <div className="w-full max-w-5xl mt-1 sm:mt-2 relative bg-[#f7f7f6] border-2 border-[#535353] shadow-[6px_6px_0_0_#535353] p-3.5 sm:p-5 md:p-7">
           {/* Header Row: Title, Active Class Tag, and Copy Button */}
-          <div className="flex justify-between items-center w-full mb-6 pb-3 border-b border-white/5">
-            <div className="flex items-center gap-3">
-              <h2 className="text-sm md:text-base font-bold uppercase tracking-widest text-white/50">
+          <div className="flex flex-wrap justify-between items-center gap-2 w-full mb-4 sm:mb-6 pb-2.5 sm:pb-3 border-b-2 border-[#dadada]">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <h2 className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest text-[#535353]">
                 Current Loadout
               </h2>
               {currentLoadout && !isRolling && (
-                <span className={clsx(
-                  "text-[10px] md:text-xs font-black uppercase px-2.5 py-0.5 rounded-full border tracking-wider",
-                  currentLoadout.playerClass === 'Light' && "text-cyan bg-cyan/10 border-cyan/40 shadow-[0_0_12px_rgba(0,255,255,0.2)]",
-                  currentLoadout.playerClass === 'Medium' && "text-pink bg-pink/10 border-pink/40 shadow-[0_0_12px_rgba(255,0,85,0.2)]",
-                  currentLoadout.playerClass === 'Heavy' && "text-amber-400 bg-amber-400/10 border-amber-400/40 shadow-[0_0_12px_rgba(251,191,36,0.2)]"
-                )}>
+                <span className="text-[10px] md:text-xs font-bold uppercase px-2.5 py-0.5 bg-[#535353] text-white tracking-wider">
                   {currentLoadout.playerClass} Build
                 </span>
               )}
             </div>
             
-            <div className="min-h-[36px] flex items-end">
+            <div className="min-h-[32px] sm:min-h-[36px] flex items-center">
               <AnimatePresence>
                 {currentLoadout && !isRolling && (
                   <motion.button
-                    initial={{ opacity: 0, y: 5 }}
+                    initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     onClick={handleCopy}
-                    className="flex items-center gap-2 text-xs md:text-sm font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-all bg-white/5 px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-white/10 hover:border-white/30 hover:bg-white/10 cursor-pointer"
+                    className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-wider text-[#535353] hover:text-white transition-all bg-white px-2.5 py-1.5 sm:px-4 sm:py-1.5 border-2 border-[#535353] shadow-[2px_2px_0_0_#535353] hover:bg-[#535353] active:translate-y-0.5 active:shadow-none cursor-pointer"
                   >
-                    {copied ? <Check className="w-3 h-3 md:w-4 md:h-4 text-green-400" /> : <Copy className="w-3 h-3 md:w-4 md:h-4" />}
-                    {copied ? "Copied!" : "Copy Loadout"}
+                    {copied ? <Check className="w-3 h-3 md:w-4 md:h-4" /> : <Copy className="w-3 h-3 md:w-4 md:h-4" />}
+                    {copied ? "Copied!" : "Copy"}
+                    <span className="hidden sm:inline">{!copied && "Loadout"}</span>
                   </motion.button>
                 )}
               </AnimatePresence>
@@ -141,8 +196,8 @@ Gadgets:
           </div>
 
           {/* Middle: Loadout Slots Layout */}
-          {/* Mobile: 2 cols (last spans 2) | Tablet: 3 cols (last 2 span differently) | Desktop: 5 cols */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+          {/* Mobile: 2 cols (5th card centered at equal width) | Tablet: 3 cols | Desktop: 5 cols */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
             <div className="col-span-1">
               <SlotCard label="Specialization" item={currentLoadout?.specialization || null} />
             </div>
@@ -155,28 +210,60 @@ Gadgets:
             <div className="col-span-1 md:col-start-2 lg:col-start-4">
               <SlotCard label="Gadget 2" item={currentLoadout ? currentLoadout.gadgets[1] : null} />
             </div>
-            {/* On mobile, this spans both columns to center nicely */}
-            <div className="col-span-2 md:col-span-1 md:col-start-3 lg:col-span-1 lg:col-start-5">
-              <SlotCard label="Gadget 3" item={currentLoadout ? currentLoadout.gadgets[2] : null} />
+            {/* On mobile, centered with matching half-row width */}
+            <div className="col-span-2 md:col-span-1 md:col-start-3 lg:col-span-1 lg:col-start-5 flex justify-center">
+              <div className="w-full max-w-[calc(50%-0.3125rem)] md:max-w-none">
+                <SlotCard label="Gadget 3" item={currentLoadout ? currentLoadout.gadgets[2] : null} />
+              </div>
             </div>
+          </div>
+
+          {/* T-Rex Game Horizon Strip Accent (pure visual theme, not a game) */}
+          <div className="relative w-full pt-2 sm:pt-3 overflow-hidden select-none pointer-events-none">
+            <div className="flex justify-between items-end px-2 sm:px-6 -mb-[2px]">
+              <div className={isRolling ? "animate-dino-hop" : ""}>
+                <img
+                  src="/images/theme/trex.svg"
+                  alt=""
+                  width={88}
+                  height={94}
+                  className="h-9 w-auto sm:h-12"
+                />
+              </div>
+              <div className="flex items-end gap-2 sm:gap-3">
+                <img
+                  src="/images/theme/cactus06.svg"
+                  alt=""
+                  width={34}
+                  height={70}
+                  className="h-6 w-auto sm:h-8"
+                />
+                <img
+                  src="/images/theme/cactus03.svg"
+                  alt=""
+                  width={51}
+                  height={100}
+                  className="h-9 w-auto sm:h-12"
+                />
+              </div>
+            </div>
+            <div className="w-full h-[2px] bg-[#535353]" />
+            <div className={`w-full h-3 dino-road-pebbles ${isRolling ? "dino-road-scrolling" : ""}`} />
           </div>
         </div>
 
         {/* Bottom: Generate Button */}
         <GenerateButton />
 
-        {/* Total Generations Counter */}
-        <div className="flex flex-col items-center mb-8 gap-1 px-6 py-2.5 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-sm">
+        {/* Total Generations Counter (T-Rex Scoreboard style) */}
+        <div className="flex flex-col items-center mb-6 sm:mb-8 gap-1 px-6 py-2.5 bg-white border-2 border-[#535353] shadow-[4px_4px_0_0_#535353]">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <p className="text-[10px] md:text-xs text-gray-400 font-bold uppercase tracking-widest">
+            <span className="inline-block w-2 h-2 bg-[#535353] animate-pulse" />
+            <p className="text-[10px] md:text-xs text-[#757575] font-bold uppercase tracking-widest">
               Total Generated Loadouts
             </p>
           </div>
-          <p className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink via-purple-300 to-cyan drop-shadow-[0_0_15px_rgba(255,0,85,0.4)] tracking-wider">
+          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-[#535353] tracking-[0.25em] tabular-nums">
             {totalGenerations.toLocaleString()}
           </p>
         </div>
@@ -185,26 +272,6 @@ Gadgets:
         <RecentLoadouts />
 
       </div>
-      
-      {/* Top Left Team Splitter Button */}
-      <button 
-        onClick={() => setIsTeamSplitterOpen(true)}
-        className="absolute top-4 left-4 md:top-8 md:left-8 z-50 text-gray-500 hover:text-cyan transition-colors text-xs md:text-sm tracking-wide font-medium bg-black/40 px-3 py-1.5 rounded-full border border-white/5 hover:border-cyan/20 backdrop-blur-sm group flex items-center gap-2"
-      >
-        <Dices className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
-        <span className="hidden sm:inline">Team Splitter</span>
-      </button>
-
-      {/* Top Right Corner Link */}
-      <a 
-        href="https://fahadwm101.github.io/FAHAD.GITHUP/" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="absolute top-4 right-4 md:top-8 md:right-8 z-50 text-gray-500 hover:text-white transition-colors text-xs md:text-sm tracking-wide font-medium bg-black/40 px-3 py-1.5 rounded-full border border-white/5 hover:border-white/20 backdrop-blur-sm group flex items-center gap-2"
-      >
-        <span>تاج الراس</span>
-        <span className="opacity-50 group-hover:opacity-100 transition-opacity">👑</span>
-      </a>
 
       <FilterModal isOpen={isFilterModalOpen} onClose={() => setIsFilterModalOpen(false)} />
       <TeamSplitterModal isOpen={isTeamSplitterOpen} onClose={() => setIsTeamSplitterOpen(false)} />

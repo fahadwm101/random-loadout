@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Outfit, Silkscreen } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
+const silkscreen = Silkscreen({
+  variable: "--font-pixel",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -47,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${outfit.variable} antialiased bg-background text-foreground tracking-wide font-sans`}
+        className={`${silkscreen.variable} ${outfit.variable} antialiased bg-[#efefee] text-[#535353] tracking-wide font-sans`}
       >
         {children}
       </body>

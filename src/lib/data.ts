@@ -54,7 +54,6 @@ export const GAME_DATA: GameDatabase = {
       { id: 'l_g_10', name: 'Nullifier', type: 'gadget', icon: '/images/gadgets/nullifier.png' },
       { id: 'l_g_13', name: 'Sonar Grenade', type: 'gadget', icon: '/images/gadgets/sonar_grenade.png' },
       { id: 'l_g_14', name: 'Thermal Bore', type: 'gadget', icon: '/images/gadgets/thermal_bore.png' },
-      { id: 'l_g_18', name: 'Thermal Vision', type: 'gadget', icon: '/images/gadgets/thermal_vision.png' },
       { id: 'l_g_15', name: 'Tracking Dart', type: 'gadget', icon: '/images/gadgets/tracking_dart.png' },
       { id: 'l_g_19', name: 'Translocator', type: 'gadget', icon: '/images/gadgets/translocator.png' },
       { id: 'l_g_16', name: 'Vanishing Bomb', type: 'gadget', icon: '/images/gadgets/vanishing_bomb.png' },
