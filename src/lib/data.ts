@@ -105,6 +105,7 @@ export const GAME_DATA: GameDatabase = {
       { id: 'm_g_11', name: 'Goo Grenade', type: 'gadget', icon: '/images/gadgets/goo_grenade.png' },
       { id: 'm_g_14', name: 'Pyro Grenade', type: 'gadget', icon: '/images/gadgets/pyro_grenade.png' },
       { id: 'm_g_16', name: 'Smoke Grenade', type: 'gadget', icon: '/images/gadgets/smoke_grenade.png' },
+      { id: 'm_g_18', name: 'Sonar Grenade', type: 'gadget', icon: '/images/gadgets/sonar_grenade.png' },
     ]
   },
   Heavy: {
