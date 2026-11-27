@@ -133,6 +133,10 @@ function pickNonRepeatingItems(
   return selected;
 }
 
+const INITIAL_GLOBAL_COUNT = 4670;
+const COUNTER_KEY = 'thefinals-random-loadout-aklol-v2';
+const COUNTER_BASE_URL = 'https://countapi.mileshilliard.com/api/v1';
+
 export const useLoadoutStore = create<LoadoutState>()(
   persist(
     (set, get) => ({
@@ -141,7 +145,7 @@ export const useLoadoutStore = create<LoadoutState>()(
       history: [],
       isRolling: false,
       excludedItemIds: [],
-      totalGenerations: 0,
+      totalGenerations: INITIAL_GLOBAL_COUNT,
 
   setClass: (playerClass) => set({ selectedClass: playerClass }),
   
@@ -198,12 +202,13 @@ export const useLoadoutStore = create<LoadoutState>()(
       totalGenerations: state.totalGenerations + 1, // Optimistic UI update
     }));
 
-    // Hit the global counter API
-    fetch(`https://api.counterapi.dev/v1/thefinals-random-loadout/generations/up?t=${Date.now()}`, { cache: 'no-store' })
+    // Hit the shared global counter API
+    fetch(`${COUNTER_BASE_URL}/hit/${COUNTER_KEY}?t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data && typeof data.count === 'number') {
-          set({ totalGenerations: data.count });
+        const count = Number(data?.value);
+        if (!Number.isNaN(count) && count > 0) {
+          set({ totalGenerations: count });
         }
       })
       .catch((err) => console.error('Failed to update global counter', err));
@@ -211,10 +216,20 @@ export const useLoadoutStore = create<LoadoutState>()(
 
   fetchGlobalGenerations: async () => {
     try {
-      const res = await fetch(`https://api.counterapi.dev/v1/thefinals-random-loadout/generations?t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`${COUNTER_BASE_URL}/get/${COUNTER_KEY}?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.status === 404) {
+        const initRes = await fetch(`${COUNTER_BASE_URL}/set/${COUNTER_KEY}?value=${INITIAL_GLOBAL_COUNT}`, { cache: 'no-store' });
+        const initData = await initRes.json();
+        const initCount = Number(initData?.value);
+        if (!Number.isNaN(initCount)) {
+          set({ totalGenerations: initCount });
+        }
+        return;
+      }
       const data = await res.json();
-      if (data && typeof data.count === 'number') {
-        set({ totalGenerations: data.count });
+      const count = Number(data?.value);
+      if (!Number.isNaN(count) && count >= 0) {
+        set({ totalGenerations: count });
       }
     } catch (err) {
       console.error('Failed to fetch global counter', err);
@@ -225,6 +240,14 @@ export const useLoadoutStore = create<LoadoutState>()(
     }),
     {
       name: 'loadout-storage',
+      version: 2,
+      migrate: (persistedState: unknown) => {
+        const state = (persistedState as Partial<LoadoutState>) || {};
+        return {
+          ...state,
+          totalGenerations: Math.max(state.totalGenerations ?? 0, INITIAL_GLOBAL_COUNT),
+        };
+      },
       partialize: (state) => ({
         totalGenerations: state.totalGenerations,
         excludedItemIds: state.excludedItemIds,

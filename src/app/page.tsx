@@ -65,6 +65,20 @@ export default function Home() {
 
   useEffect(() => {
     fetchGlobalGenerations();
+
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        fetchGlobalGenerations();
+      }
+    }, 15000);
+
+    const handleFocus = () => fetchGlobalGenerations();
+    window.addEventListener("focus", handleFocus);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", handleFocus);
+    };
   }, [fetchGlobalGenerations]);
 
   const handleCopy = () => {
